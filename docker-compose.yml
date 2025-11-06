@@ -1,0 +1,30 @@
+version: '3.8'
+
+services:
+  openlayers-test:
+    # image: openlayers/openlayers-test:latest
+    build: 
+      context: .
+      dockerfile: Dockerfile
+    container_name: op-ts-dev
+    hostname: op-ts-dev
+    tty: true
+    stdin_open: true
+    ports:
+      - "5173:5173/tcp"
+    
+    volumes:
+      - ./:/workspace
+    
+    working_dir: /workspace
+
+    networks:
+      - op-ts-dev-net
+    environment:
+      - NODE_ENV=development
+    # command: >
+    #   sh -c "
+    #   nginx -g 'daemon off;'"
+networks:
+  op-ts-dev-net:
+    driver: bridge

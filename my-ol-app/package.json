@@ -1,0 +1,23 @@
+{
+  "name": "my-ol-app",
+  "version": "1.0.0",
+  "scripts": {
+    "clean": "rimraf build",
+    "start": "vite --host 0.0.0.0 --port 5173",
+    "dev": "tsc && vite  --host 0.0.0.0 --port 5173",
+    "build": "tsc -p tsconfig.build.json && npm run copy:static && vite build",
+    "serve": "vite preview --host 0.0.0.0 --port 5173",
+    "copy:static": "copyfiles -u 1 \"src/**/*.{html,css,svg,png,geojson}\" build"
+  },
+  "devDependencies": {
+    "@types/node": "^24.10.0",
+    "copyfiles": "^2.4.1",
+    "typescript": "^5.9.3",
+    "vite": "^7.1.11"
+  },
+  "dependencies": {
+    "@types/css": "^0.0.38",
+    "@types/ol": "^6.5.3",
+    "ol": "^10.7.0"
+  }
+}
